@@ -1,0 +1,65 @@
+<%- include('../partials/mainData.ejs') %>
+<body class="bg-gray-100 min-h-screen">
+
+  <%- include('../partials/header.ejs') %>
+<ul class="flex gap-6">
+  <% favorites.forEach(home => { %>
+
+  <li
+    class="p-5 bg-white shadow-lg w-[25%] rounded-2xl border border-gray-200 hover:shadow-2xl hover:scale-[1.02] transition transform"
+  >
+    <!-- Picture -->
+    <img
+      src="<%= home.image %>"
+      alt="home image"
+      class="w-full h-48 object-cover rounded-lg shadow-sm mb-3"
+    />
+
+    <!-- Home Name -->
+    <h2 class="text-xl font-semibold text-gray-900"><%= home.houseName %></h2>
+
+    <!-- Location -->
+    <p class="text-gray-600 mt-2">
+      <span class="font-medium">Location:</span> <%= home.location %>
+    </p>
+    <!-- Charge -->
+    <p class="text-gray-600 mt-2">
+      <span class="font-medium">One night charge:</span> <%= home.charge %>
+    </p>
+
+    <!-- Rating -->
+    <p class="text-gray-600 mt-2">
+      <span class="font-medium">Rating:</span> <%= home.rating %>
+    </p>
+   
+    <div class="mt-4 mb-4 cursor-pointer">
+  <form action="/favorite/delete/:<%= home._id %>" method="post">
+    <input type="hidden" name="removeFavorite" value="<%= home._id %>">
+
+    <button
+      type="submit"
+      class="w-full bg-red-500 cursor-pointer text-white py-2 rounded-xl
+             hover:bg-red-600 active:scale-95 transition
+             shadow-md hover:shadow-lg"
+    >
+      Remove from Favorite
+    </button>
+  </form>
+</div>
+
+      <a
+        href="/home/<%= home._id %>"
+        class="inline-block w-full text-center bg-blue-600 text-white py-2 rounded-xl hover:bg-blue-700 transition"
+      >
+        View Details
+      </a>
+    </div>
+  </li>
+
+  <% }) %>
+</ul>
+
+<!-- Footer -->
+ <%- include('../partials/footer.ejs') %>
+</body>
+</html>

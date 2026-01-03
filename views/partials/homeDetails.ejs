@@ -1,0 +1,48 @@
+<ul class="flex flex-wrap gap-6 justify-center">
+  <% registerHomes.forEach(home => { %>
+
+  <li
+    class="p-5 bg-white shadow-lg w-full sm:w-[48%] lg:w-[30%] rounded-2xl border border-gray-200 hover:shadow-2xl hover:-translate-y-1 transition-transform duration-300"
+  >
+    <!-- Picture -->
+    <img
+      src="<%= home.image %>"
+      alt="home image"
+      class="w-full h-56 object-cover rounded-xl shadow mb-4"
+    />
+
+    <!-- Home Name -->
+    <h2 class="text-2xl font-bold text-gray-900 mb-1"><%= home.houseName %></h2>
+
+    <!-- Location -->
+    <p class="text-gray-700 mt-1">
+      <span class="font-semibold text-gray-900">Location:</span>
+      <%= home.location %>
+    </p>
+
+    <!-- Charge -->
+    <p class="text-gray-700 mt-1">
+      <span class="font-semibold text-gray-900">One Night Charge:</span>
+      <%= home.charge %>
+    </p>
+
+    <!-- Rating -->
+    <p class="text-gray-700 mt-1 mb-3">
+      <span class="font-semibold text-gray-900">Rating:</span>
+      ⭐ <%= home.rating %>
+    </p>
+
+    <div class="p-3 bg-gray-50 rounded-xl w-full mb-3">
+      <%- include('../partials/favorite.ejs',{home:home}) %>
+    </div>
+
+    <a
+      href="/home/<%= home._id %>"
+      class="inline-block w-full text-center bg-blue-600 text-white py-2 rounded-xl hover:bg-blue-700 transition"
+    >
+      View Details
+    </a>
+  </li>
+
+  <% }) %>
+</ul>

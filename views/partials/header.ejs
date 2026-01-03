@@ -1,0 +1,67 @@
+<header class="backdrop-blur-md bg-white/70 shadow-lg sticky top-0 z-50">
+  <nav class="max-w-6xl mx-auto flex items-center justify-between p-4">
+    <!-- Logo -->
+    <h1 class="text-2xl font-bold text-green-600 tracking-wide">
+      <a href="/">HostAway </a>
+    </h1>
+
+    <!-- Menu -->
+    <ul class="flex items-center space-x-6">
+      <!-- Home -->
+      <li>
+        <a
+          href="/"
+          class="text-lg font-medium px-4 py-2 rounded-lg transition-all duration-200 <%= currPage === 'home' ? 'bg-green-600 text-white shadow' : 'text-gray-700 hover:bg-green-100' %>"
+        >
+          Home
+        </a>
+      </li>
+
+      <!-- Register Home -->
+      <li>
+        <a
+          href="/host/register"
+          class="text-lg font-medium px-4 py-2 rounded-lg transition-all duration-200 <%= currPage === 'addHome' ? 'bg-green-600 text-white shadow' : 'text-gray-700 hover:bg-green-100' %>"
+        >
+          Register Home
+        </a>
+      </li>
+      <!-- Booking -->
+      <li>
+        <a
+          href="/booking"
+          class="text-lg font-medium px-4 py-2 rounded-lg transition-all duration-200 <%= currPage === 'booking' ? 'bg-green-600 text-white shadow' : 'text-gray-700 hover:bg-green-100' %>"
+        >
+          Booking
+        </a>
+      </li>
+      <!-- favorites -->
+      <li>
+        <a
+          href="/favorites"
+          class="text-lg font-medium px-4 py-2 rounded-lg transition-all duration-200 <%= currPage === 'favorites' ? 'bg-green-600 text-white shadow' : 'text-gray-700 hover:bg-green-100' %>"
+        >
+          Favorites
+        </a>
+      </li>
+      <!-- Index -->
+      <li>
+        <a
+          href="/index"
+          class="text-lg font-medium px-4 py-2 rounded-lg transition-all duration-200 <%= currPage === 'index' ? 'bg-green-600 text-white shadow' : 'text-gray-700 hover:bg-green-100' %>"
+        >
+          index
+        </a>
+      </li>
+      <!-- Host home list -->
+      <li>
+        <a
+          href="/host/home-list"
+          class="text-lg font-medium px-4 py-2 rounded-lg transition-all duration-200 <%= currPage === 'hostHomeList' ? 'bg-green-600 text-white shadow' : 'text-gray-700 hover:bg-green-100' %>"
+        >
+          Host-Home-List
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
